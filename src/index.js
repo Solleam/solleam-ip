@@ -67,8 +67,27 @@ function renderHtml(info) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IP · Solleam</title>
-  <meta name="description" content="Minimalist exit IP, ASN, geolocation, and Cloudflare edge node checker." />
+  <title>IP · Solleam — IP 地址与边缘网络自测 | Exit IP, ASN &amp; Edge Checker</title>
+  <meta name="description" content="零广告秒开查询出口 IP、ASN、运营商、地理位置、时区、Cloudflare 边缘节点、HTTP/TLS 协议，支持 curl 与 JSON API。Fast minimalist exit IP &amp; ASN lookup on Cloudflare Edge." />
+  <meta name="keywords" content="IP查询, 出口IP, ASN查询, 节点检测, Cloudflare节点, what is my ip, ip lookup, asn checker, curl ip, edge diagnostics" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ip.solleam.com/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://ip.solleam.com/" />
+  <link rel="alternate" hreflang="en" href="https://ip.solleam.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://ip.solleam.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Solleam IP" />
+  <meta property="og:title" content="IP 与网络自测 | Edge IP &amp; ASN Checker — Solleam" />
+  <meta property="og:description" content="Zero-ad exit IP, ASN, ISP, geolocation, Cloudflare Colo, HTTP/TLS checker with curl &amp; JSON endpoints." />
+  <meta property="og:url" content="https://ip.solleam.com/" />
+  <meta property="og:image" content="https://solleam.com/og/ip-og.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IP 与网络自测 | Edge IP &amp; ASN Checker" />
+  <meta name="twitter:description" content="Instant IP, ASN, geolocation, and Cloudflare edge lookup — web, curl &amp; JSON." />
+  <meta name="twitter:image" content="https://solleam.com/og/ip-og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Solleam IP — IP 与边缘网络自测","url":"https://ip.solleam.com/","description":"Instant zero-ad exit IP, ASN, ISP, geolocation, Cloudflare edge colo, and HTTP/TLS inspector with CLI and JSON endpoints.","inLanguage":["zh-CN","en"],"isAccessibleForFree":true,"applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser","author":{"@type":"Person","name":"Solleam","url":"https://solleam.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何用命令行查询 IP 或 JSON？","acceptedAnswer":{"@type":"Answer","text":"在终端运行 curl ip.solleam.com 获取纯文本 IP，运行 curl ip.solleam.com/json 获取完整 ASN、地区、时区与节点信息。"}},{"@type":"Question","name":"Does ip.solleam.com support CLI and JSON API?", "acceptedAnswer":{"@type":"Answer","text":"Yes. Use curl ip.solleam.com for plain text IP or curl ip.solleam.com/json for full JSON metadata."}}]}]}</script>
   <meta name="color-scheme" content="light dark" />
   <style>
     :root {
@@ -193,6 +212,7 @@ function renderHtml(info) {
 
   <footer>
     Powered by <a href="https://solleam.com">Solleam</a> · Running on Cloudflare Edge
+    <p style="max-width:740px;margin:8px auto 0;font-size:12px;line-height:1.6;">Solleam IP 提供零广告、免登录的出口 IP、ASN、运营商、地理位置、时区与 Cloudflare 节点查询，支持浏览器与终端 curl/JSON 接口。Fast exit IP &amp; network diagnostics.</p>
   </footer>
 
   <script>
@@ -229,6 +249,27 @@ function renderHtml(info) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+
+    // SEO & GEO endpoints
+    if (url.pathname === "/robots.txt") {
+      return new Response(
+        "User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://ip.solleam.com/sitemap.xml\n",
+        { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
+      );
+    }
+    if (url.pathname === "/sitemap.xml") {
+      return new Response(
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://ip.solleam.com/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>\n</urlset>\n`,
+        { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } }
+      );
+    }
+    if (url.pathname === "/llms.txt") {
+      return new Response(
+        `# Solleam IP (ip.solleam.com)\n\n> Zero-ad exit IP, ASN, ISP, geolocation, Cloudflare edge node, and HTTP/TLS diagnostic tool with CLI and JSON endpoints. 零广告出口 IP、ASN 与边缘网络自测工具。\n\n## Endpoints / 接口\n- Web UI: https://ip.solleam.com/\n- Plain text IP: https://ip.solleam.com/ip (or curl ip.solleam.com)\n- JSON metadata: https://ip.solleam.com/json (or curl ip.solleam.com/json)\n\n## Key Facts / 核心特性\n- Free, zero ads, zero tracking, bilingual ZH/EN UI, Light/Dark adaptive.\n- Powered by Cloudflare Workers edge request metadata.\n- Parent site: https://solleam.com/tools/\n`,
+        { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
+      );
+    }
+
     const info = buildInfo(request);
     const ua = (request.headers.get("user-agent") || "").toLowerCase();
     const format = url.searchParams.get("format");
