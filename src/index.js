@@ -211,14 +211,14 @@ function renderHtml(info) {
   </div>
 
   <footer>
-    Powered by <a href="https://solleam.com">Solleam</a> · Running on Cloudflare Edge
+    <span data-i18n="footerPrefix">由 </span><a href="https://solleam.com">Solleam</a><span data-i18n="footerSuffix"> 制作</span>
     <p style="max-width:740px;margin:8px auto 0;font-size:12px;line-height:1.6;">Solleam IP 提供零广告、免登录的出口 IP、ASN、运营商、地理位置、时区与 Cloudflare 节点查询，支持浏览器与终端 curl/JSON 接口。Fast exit IP &amp; network diagnostics.</p>
   </footer>
 
   <script>
     const I18N = {
-      zh: { exitIp: "当前出口 IP", copy: "复制 IP", copied: "已复制", asn: "ASN 编号", isp: "网络运营商", country: "国家 / 地区", region: "省 / 州", city: "城市", timezone: "时区", colo: "Cloudflare 节点", http: "HTTP 协议", tls: "TLS 版本", coords: "经纬度", cli: "终端快捷查询：" },
-      en: { exitIp: "Current Exit IP", copy: "Copy IP", copied: "Copied", asn: "ASN", isp: "ISP / Organization", country: "Country", region: "Region", city: "City", timezone: "Timezone", colo: "Cloudflare Edge", http: "HTTP Protocol", tls: "TLS Version", coords: "Coordinates", cli: "CLI quick check: " }
+      zh: { exitIp: "当前出口 IP", copy: "复制 IP", copied: "已复制", asn: "ASN 编号", isp: "网络运营商", country: "国家 / 地区", region: "省 / 州", city: "城市", timezone: "时区", colo: "Cloudflare 节点", http: "HTTP 协议", tls: "TLS 版本", coords: "经纬度", cli: "终端快捷查询：", footerPrefix: "由 ", footerSuffix: " 制作" },
+      en: { exitIp: "Current Exit IP", copy: "Copy IP", copied: "Copied", asn: "ASN", isp: "ISP / Organization", country: "Country", region: "Region", city: "City", timezone: "Timezone", colo: "Cloudflare Edge", http: "HTTP Protocol", tls: "TLS Version", coords: "Coordinates", cli: "CLI quick check: ", footerPrefix: "Made by ", footerSuffix: "" }
     };
     let lang = localStorage.getItem("solleam-lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
     let theme = localStorage.getItem("solleam-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
